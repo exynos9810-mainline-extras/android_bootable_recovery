@@ -51,7 +51,7 @@ static int check_control_message() {
   }
 
   bool before_16kb = m.misctrl_flags & MISC_CONTROL_16KB_BEFORE;
-  res |= android::base::SetProperty("ro.misctrl.16kb_before", before_16kb ? "1" : "0");
+  res |= !android::base::SetProperty("ro.misctrl.16kb_before", before_16kb ? "1" : "0");
 
   if (!WriteMiscControlMessage(m, &err)) {
     LOG(ERROR) << "Could not write misctrl message: " << err.c_str();
